@@ -1,0 +1,56 @@
+﻿@model IEnumerable<DBFirstDemo.Models.Student>
+
+@{
+    ViewData["Title"] = "Index";
+    if(TempData["Message"]!=null)
+    {
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong>Information!</strong> @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+}
+<hr/>
+<h1 class="p-3 bg-dark text-white">Student Information</h1>
+<hr/>
+<p>
+    <a asp-action="Create" class="btn btn-success"><i class="bi bi-person-fill-add fs-1"></i></a>
+</p>
+<table class="table table-dark table-striped">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.StuName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StuGender)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StuDob)
+            </th>
+            
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.StuName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StuGender)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.StuDob)
+            </td>
+            
+            <td>
+                    <a asp-action="Edit" class="btn btn-warning" asp-route-id="@item.StuId"><i class="bi bi-pencil-fill"></i></a> |
+                    <a asp-action="Details" class="btn btn-primary" asp-route-id="@item.StuId"><i class="bi bi-card-list"></i></a> |
+                    <a asp-action="Delete" class="btn btn-danger" asp-route-id="@item.StuId"><i class="bi bi-trash-fill"></i></a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
